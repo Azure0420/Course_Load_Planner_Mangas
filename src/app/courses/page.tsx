@@ -1,0 +1,30 @@
+import CourseCard from "@/components/CourseCard";
+import { LoadProvider, UnitsTotal } from "@/components/LoadContext";
+
+const courses = [
+  { id: "c1", code: "CPEPE361", title: "Software Dev 1", units: 3 },
+  { id: "c2", code: "CPE363", title: "Software Design", units: 3 },
+  { id: "c3", code: "ES085", title: "Computer Prog 2", units: 2 },
+  { id: "c4", code: "CPE463", title: "Computer Arch", units: 4 },
+];
+
+export default function CoursesPage() {
+  return (
+    <main className="mx-auto max-w-3xl p-4 sm:p-8">
+      <h1 className="mb-4 text-2xl font-bold">My CPE Load</h1>
+      <LoadProvider>
+        <UnitsTotal />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {courses.map((course) => (
+            <CourseCard
+              key={course.id}
+              code={course.code}
+              title={course.title}
+              units={course.units}
+            />
+          ))}
+        </div>
+      </LoadProvider>
+    </main>
+  );
+}
